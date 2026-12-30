@@ -1,0 +1,607 @@
+{
+  "repo_name": "pulse-commerce/fastapi-backend",
+  "default_branch": "main",
+  "stats": {
+    "total_py_files": 20,
+    "analyzed_files": 20,
+    "internal_dependencies": 32,
+    "core_hub": "db/repositories.py",
+    "circular_imports_count": 1,
+    "truncated": false,
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "api/__init__.py",
+      "label": "api/__init__.py",
+      "folder": "api",
+      "loc": 0,
+      "in_degree": 0,
+      "out_degree": 0,
+      "pagerank": 0.027504,
+      "imports": [],
+      "imported_by": [],
+      "functions_classes": []
+    },
+    {
+      "id": "api/deps.py",
+      "label": "api/deps.py",
+      "folder": "api",
+      "loc": 7,
+      "in_degree": 2,
+      "out_degree": 2,
+      "pagerank": 0.045217,
+      "imports": [
+        "core/security.py",
+        "db/session.py"
+      ],
+      "imported_by": [
+        "api/routes_billing.py",
+        "api/routes_users.py"
+      ],
+      "functions_classes": [
+        "def get_current_user"
+      ]
+    },
+    {
+      "id": "api/router.py",
+      "label": "api/router.py",
+      "folder": "api",
+      "loc": 5,
+      "in_degree": 1,
+      "out_degree": 2,
+      "pagerank": 0.033349,
+      "imports": [
+        "api/routes_billing.py",
+        "api/routes_users.py"
+      ],
+      "imported_by": [
+        "main.py"
+      ],
+      "functions_classes": []
+    },
+    {
+      "id": "api/routes_billing.py",
+      "label": "api/routes_billing.py",
+      "folder": "api",
+      "loc": 10,
+      "in_degree": 1,
+      "out_degree": 4,
+      "pagerank": 0.041677,
+      "imports": [
+        "api/deps.py",
+        "db/repositories.py",
+        "schemas/billing.py",
+        "services/billing_service.py"
+      ],
+      "imported_by": [
+        "api/router.py"
+      ],
+      "functions_classes": [
+        "def checkout"
+      ]
+    },
+    {
+      "id": "api/routes_users.py",
+      "label": "api/routes_users.py",
+      "folder": "api",
+      "loc": 12,
+      "in_degree": 1,
+      "out_degree": 4,
+      "pagerank": 0.041677,
+      "imports": [
+        "api/deps.py",
+        "db/repositories.py",
+        "schemas/user.py",
+        "services/auth_service.py"
+      ],
+      "imported_by": [
+        "api/router.py"
+      ],
+      "functions_classes": [
+        "def register_user",
+        "def get_me"
+      ]
+    },
+    {
+      "id": "core/__init__.py",
+      "label": "core/__init__.py",
+      "folder": "core",
+      "loc": 0,
+      "in_degree": 0,
+      "out_degree": 0,
+      "pagerank": 0.027504,
+      "imports": [],
+      "imported_by": [],
+      "functions_classes": []
+    },
+    {
+      "id": "core/config.py",
+      "label": "core/config.py",
+      "folder": "core",
+      "loc": 12,
+      "in_degree": 4,
+      "out_degree": 0,
+      "pagerank": 0.130611,
+      "imports": [],
+      "imported_by": [
+        "core/logging.py",
+        "core/security.py",
+        "db/session.py",
+        "main.py"
+      ],
+      "functions_classes": [
+        "class Settings",
+        "def get_settings"
+      ]
+    },
+    {
+      "id": "core/exceptions.py",
+      "label": "core/exceptions.py",
+      "folder": "core",
+      "loc": 9,
+      "in_degree": 3,
+      "out_degree": 0,
+      "pagerank": 0.094713,
+      "imports": [],
+      "imported_by": [
+        "core/security.py",
+        "db/repositories.py",
+        "services/subscription_service.py"
+      ],
+      "functions_classes": [
+        "class AppError",
+        "class AuthError",
+        "class NotFoundError"
+      ]
+    },
+    {
+      "id": "core/logging.py",
+      "label": "core/logging.py",
+      "folder": "core",
+      "loc": 7,
+      "in_degree": 1,
+      "out_degree": 1,
+      "pagerank": 0.033349,
+      "imports": [
+        "core/config.py"
+      ],
+      "imported_by": [
+        "main.py"
+      ],
+      "functions_classes": [
+        "def setup_logging"
+      ]
+    },
+    {
+      "id": "core/security.py",
+      "label": "core/security.py",
+      "folder": "core",
+      "loc": 13,
+      "in_degree": 2,
+      "out_degree": 2,
+      "pagerank": 0.057023,
+      "imports": [
+        "core/config.py",
+        "core/exceptions.py"
+      ],
+      "imported_by": [
+        "api/deps.py",
+        "services/auth_service.py"
+      ],
+      "functions_classes": [
+        "def hash_password",
+        "def verify_token"
+      ]
+    },
+    {
+      "id": "db/__init__.py",
+      "label": "db/__init__.py",
+      "folder": "db",
+      "loc": 0,
+      "in_degree": 0,
+      "out_degree": 0,
+      "pagerank": 0.027504,
+      "imports": [],
+      "imported_by": [],
+      "functions_classes": []
+    },
+    {
+      "id": "db/models.py",
+      "label": "db/models.py",
+      "folder": "db",
+      "loc": 9,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.069841,
+      "imports": [],
+      "imported_by": [
+        "db/repositories.py",
+        "services/billing_service.py"
+      ],
+      "functions_classes": [
+        "class User",
+        "class Subscription",
+        "class Invoice"
+      ]
+    },
+    {
+      "id": "db/repositories.py",
+      "label": "db/repositories.py",
+      "folder": "db",
+      "loc": 16,
+      "in_degree": 5,
+      "out_degree": 2,
+      "pagerank": 0.076124,
+      "imports": [
+        "core/exceptions.py",
+        "db/models.py"
+      ],
+      "imported_by": [
+        "api/routes_billing.py",
+        "api/routes_users.py",
+        "services/auth_service.py",
+        "services/billing_service.py",
+        "services/subscription_service.py"
+      ],
+      "functions_classes": [
+        "class UserRepository",
+        "class BillingRepository"
+      ]
+    },
+    {
+      "id": "db/session.py",
+      "label": "db/session.py",
+      "folder": "db",
+      "loc": 9,
+      "in_degree": 2,
+      "out_degree": 1,
+      "pagerank": 0.052566,
+      "imports": [
+        "core/config.py"
+      ],
+      "imported_by": [
+        "api/deps.py",
+        "main.py"
+      ],
+      "functions_classes": [
+        "def init_db",
+        "def get_db"
+      ]
+    },
+    {
+      "id": "main.py",
+      "label": "main.py",
+      "folder": "root",
+      "loc": 20,
+      "in_degree": 0,
+      "out_degree": 4,
+      "pagerank": 0.027504,
+      "imports": [
+        "api/router.py",
+        "core/config.py",
+        "core/logging.py",
+        "db/session.py"
+      ],
+      "imported_by": [],
+      "functions_classes": [
+        "def create_app"
+      ]
+    },
+    {
+      "id": "schemas/billing.py",
+      "label": "schemas/billing.py",
+      "folder": "schemas",
+      "loc": 6,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.046344,
+      "imports": [],
+      "imported_by": [
+        "api/routes_billing.py",
+        "services/billing_service.py"
+      ],
+      "functions_classes": [
+        "class CheckoutRequest",
+        "class InvoiceRead"
+      ]
+    },
+    {
+      "id": "schemas/user.py",
+      "label": "schemas/user.py",
+      "folder": "schemas",
+      "loc": 6,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.046663,
+      "imports": [],
+      "imported_by": [
+        "api/routes_users.py",
+        "services/auth_service.py"
+      ],
+      "functions_classes": [
+        "class UserCreate",
+        "class UserRead"
+      ]
+    },
+    {
+      "id": "services/auth_service.py",
+      "label": "services/auth_service.py",
+      "folder": "services",
+      "loc": 14,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.03636,
+      "imports": [
+        "core/security.py",
+        "db/repositories.py",
+        "schemas/user.py"
+      ],
+      "imported_by": [
+        "api/routes_users.py"
+      ],
+      "functions_classes": [
+        "class AuthService"
+      ]
+    },
+    {
+      "id": "services/billing_service.py",
+      "label": "services/billing_service.py",
+      "folder": "services",
+      "loc": 14,
+      "in_degree": 2,
+      "out_degree": 4,
+      "pagerank": 0.046982,
+      "imports": [
+        "db/models.py",
+        "db/repositories.py",
+        "schemas/billing.py",
+        "services/subscription_service.py"
+      ],
+      "imported_by": [
+        "api/routes_billing.py",
+        "services/subscription_service.py"
+      ],
+      "functions_classes": [
+        "class BillingService"
+      ]
+    },
+    {
+      "id": "services/subscription_service.py",
+      "label": "services/subscription_service.py",
+      "folder": "services",
+      "loc": 16,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.037488,
+      "imports": [
+        "core/exceptions.py",
+        "db/repositories.py",
+        "services/billing_service.py"
+      ],
+      "imported_by": [
+        "services/billing_service.py"
+      ],
+      "functions_classes": [
+        "class SubscriptionService"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "api/deps.py",
+      "target": "core/security.py"
+    },
+    {
+      "source": "api/deps.py",
+      "target": "db/session.py"
+    },
+    {
+      "source": "api/router.py",
+      "target": "api/routes_billing.py"
+    },
+    {
+      "source": "api/router.py",
+      "target": "api/routes_users.py"
+    },
+    {
+      "source": "api/routes_billing.py",
+      "target": "api/deps.py"
+    },
+    {
+      "source": "api/routes_billing.py",
+      "target": "db/repositories.py"
+    },
+    {
+      "source": "api/routes_billing.py",
+      "target": "schemas/billing.py"
+    },
+    {
+      "source": "api/routes_billing.py",
+      "target": "services/billing_service.py"
+    },
+    {
+      "source": "api/routes_users.py",
+      "target": "api/deps.py"
+    },
+    {
+      "source": "api/routes_users.py",
+      "target": "db/repositories.py"
+    },
+    {
+      "source": "api/routes_users.py",
+      "target": "schemas/user.py"
+    },
+    {
+      "source": "api/routes_users.py",
+      "target": "services/auth_service.py"
+    },
+    {
+      "source": "core/logging.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "core/security.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "core/security.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "db/repositories.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "db/repositories.py",
+      "target": "db/models.py"
+    },
+    {
+      "source": "db/session.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "main.py",
+      "target": "api/router.py"
+    },
+    {
+      "source": "main.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "main.py",
+      "target": "core/logging.py"
+    },
+    {
+      "source": "main.py",
+      "target": "db/session.py"
+    },
+    {
+      "source": "services/auth_service.py",
+      "target": "core/security.py"
+    },
+    {
+      "source": "services/auth_service.py",
+      "target": "db/repositories.py"
+    },
+    {
+      "source": "services/auth_service.py",
+      "target": "schemas/user.py"
+    },
+    {
+      "source": "services/billing_service.py",
+      "target": "db/models.py"
+    },
+    {
+      "source": "services/billing_service.py",
+      "target": "db/repositories.py"
+    },
+    {
+      "source": "services/billing_service.py",
+      "target": "schemas/billing.py"
+    },
+    {
+      "source": "services/billing_service.py",
+      "target": "services/subscription_service.py"
+    },
+    {
+      "source": "services/subscription_service.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "services/subscription_service.py",
+      "target": "db/repositories.py"
+    },
+    {
+      "source": "services/subscription_service.py",
+      "target": "services/billing_service.py"
+    }
+  ],
+  "start_here": [
+    {
+      "rank": 1,
+      "id": "main.py",
+      "label": "main.py",
+      "folder": "root",
+      "role": "Entry Point",
+      "score": 49.6,
+      "reason": "Application entry point that wires into 4 internal module(s): api/router.py, core/config.py, core/logging.py (+1 more).",
+      "loc": 20,
+      "in_degree": 0,
+      "out_degree": 4,
+      "functions_classes": [
+        "def create_app"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "db/repositories.py",
+      "label": "db/repositories.py",
+      "folder": "db",
+      "role": "Core Hub",
+      "score": 27.967,
+      "reason": "Central dependency imported by 5 module(s) (PageRank 0.076).",
+      "loc": 16,
+      "in_degree": 5,
+      "out_degree": 2,
+      "functions_classes": [
+        "class UserRepository",
+        "class BillingRepository"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "core/config.py",
+      "label": "core/config.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 24.137,
+      "reason": "Central dependency imported by 4 module(s) (PageRank 0.131).",
+      "loc": 12,
+      "in_degree": 4,
+      "out_degree": 0,
+      "functions_classes": [
+        "class Settings",
+        "def get_settings"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "services/billing_service.py",
+      "label": "services/billing_service.py",
+      "folder": "services",
+      "role": "Core Hub",
+      "score": 18.969,
+      "reason": "Central dependency imported by 2 module(s) (PageRank 0.047).",
+      "loc": 14,
+      "in_degree": 2,
+      "out_degree": 4,
+      "functions_classes": [
+        "class BillingService"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "core/exceptions.py",
+      "label": "core/exceptions.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 18.833,
+      "reason": "Central dependency imported by 3 module(s) (PageRank 0.095).",
+      "loc": 9,
+      "in_degree": 3,
+      "out_degree": 0,
+      "functions_classes": [
+        "class AppError",
+        "class AuthError",
+        "class NotFoundError"
+      ]
+    }
+  ],
+  "cycles": [
+    [
+      "services/billing_service.py",
+      "services/subscription_service.py"
+    ]
+  ]
+}

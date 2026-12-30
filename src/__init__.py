@@ -1,0 +1,1 @@
+"""RepoAtlas core source package."""

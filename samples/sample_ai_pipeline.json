@@ -1,0 +1,554 @@
+{
+  "repo_name": "vectorforge-ai/rag-pipeline",
+  "default_branch": "main",
+  "stats": {
+    "total_py_files": 17,
+    "analyzed_files": 17,
+    "internal_dependencies": 31,
+    "core_hub": "schemas/document.py",
+    "circular_imports_count": 1,
+    "truncated": false,
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "config/settings.py",
+      "label": "config/settings.py",
+      "folder": "config",
+      "loc": 9,
+      "in_degree": 5,
+      "out_degree": 0,
+      "pagerank": 0.085656,
+      "imports": [],
+      "imported_by": [
+        "embeddings/openai_embedder.py",
+        "ingestion/chunker.py",
+        "pipeline/orchestrator.py",
+        "retrieval/retriever.py",
+        "run.py"
+      ],
+      "functions_classes": [
+        "class PipelineConfig"
+      ]
+    },
+    {
+      "id": "embeddings/openai_embedder.py",
+      "label": "embeddings/openai_embedder.py",
+      "folder": "embeddings",
+      "loc": 12,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.037313,
+      "imports": [
+        "config/settings.py",
+        "embeddings/provider.py",
+        "utils/metrics.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "class OpenAIEmbedder"
+      ]
+    },
+    {
+      "id": "embeddings/provider.py",
+      "label": "embeddings/provider.py",
+      "folder": "embeddings",
+      "loc": 4,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.051119,
+      "imports": [],
+      "imported_by": [
+        "embeddings/openai_embedder.py",
+        "retrieval/retriever.py"
+      ],
+      "functions_classes": [
+        "class EmbeddingProvider"
+      ]
+    },
+    {
+      "id": "evaluation/metrics.py",
+      "label": "evaluation/metrics.py",
+      "folder": "evaluation",
+      "loc": 5,
+      "in_degree": 1,
+      "out_degree": 1,
+      "pagerank": 0.042978,
+      "imports": [
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "evaluation/runner.py"
+      ],
+      "functions_classes": [
+        "def hit_rate_at_k"
+      ]
+    },
+    {
+      "id": "evaluation/runner.py",
+      "label": "evaluation/runner.py",
+      "folder": "evaluation",
+      "loc": 12,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.037313,
+      "imports": [
+        "evaluation/metrics.py",
+        "retrieval/retriever.py",
+        "utils/metrics.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "class EvalRunner"
+      ]
+    },
+    {
+      "id": "ingestion/__init__.py",
+      "label": "ingestion/__init__.py",
+      "folder": "ingestion",
+      "loc": 0,
+      "in_degree": 0,
+      "out_degree": 0,
+      "pagerank": 0.032406,
+      "imports": [],
+      "imported_by": [],
+      "functions_classes": []
+    },
+    {
+      "id": "ingestion/chunker.py",
+      "label": "ingestion/chunker.py",
+      "folder": "ingestion",
+      "loc": 10,
+      "in_degree": 1,
+      "out_degree": 2,
+      "pagerank": 0.037313,
+      "imports": [
+        "config/settings.py",
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "class TextChunker"
+      ]
+    },
+    {
+      "id": "ingestion/cleaner.py",
+      "label": "ingestion/cleaner.py",
+      "folder": "ingestion",
+      "loc": 5,
+      "in_degree": 1,
+      "out_degree": 1,
+      "pagerank": 0.037313,
+      "imports": [
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "def clean_document"
+      ]
+    },
+    {
+      "id": "ingestion/loader.py",
+      "label": "ingestion/loader.py",
+      "folder": "ingestion",
+      "loc": 6,
+      "in_degree": 1,
+      "out_degree": 1,
+      "pagerank": 0.037313,
+      "imports": [
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "class DocumentLoader"
+      ]
+    },
+    {
+      "id": "pipeline/orchestrator.py",
+      "label": "pipeline/orchestrator.py",
+      "folder": "pipeline",
+      "loc": 24,
+      "in_degree": 1,
+      "out_degree": 8,
+      "pagerank": 0.046179,
+      "imports": [
+        "config/settings.py",
+        "embeddings/openai_embedder.py",
+        "evaluation/runner.py",
+        "ingestion/chunker.py",
+        "ingestion/cleaner.py",
+        "ingestion/loader.py",
+        "retrieval/retriever.py",
+        "vectorstore/index.py"
+      ],
+      "imported_by": [
+        "run.py"
+      ],
+      "functions_classes": [
+        "class PipelineOrchestrator"
+      ]
+    },
+    {
+      "id": "retrieval/reranker.py",
+      "label": "retrieval/reranker.py",
+      "folder": "retrieval",
+      "loc": 7,
+      "in_degree": 2,
+      "out_degree": 2,
+      "pagerank": 0.066294,
+      "imports": [
+        "retrieval/scoring.py",
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "retrieval/retriever.py",
+        "retrieval/scoring.py"
+      ],
+      "functions_classes": [
+        "class CrossEncoderReranker"
+      ]
+    },
+    {
+      "id": "retrieval/retriever.py",
+      "label": "retrieval/retriever.py",
+      "folder": "retrieval",
+      "loc": 18,
+      "in_degree": 2,
+      "out_degree": 5,
+      "pagerank": 0.047885,
+      "imports": [
+        "config/settings.py",
+        "embeddings/provider.py",
+        "retrieval/reranker.py",
+        "schemas/document.py",
+        "vectorstore/index.py"
+      ],
+      "imported_by": [
+        "evaluation/runner.py",
+        "pipeline/orchestrator.py"
+      ],
+      "functions_classes": [
+        "class HybridRetriever"
+      ]
+    },
+    {
+      "id": "retrieval/scoring.py",
+      "label": "retrieval/scoring.py",
+      "folder": "retrieval",
+      "loc": 7,
+      "in_degree": 1,
+      "out_degree": 2,
+      "pagerank": 0.060581,
+      "imports": [
+        "retrieval/reranker.py",
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "retrieval/reranker.py"
+      ],
+      "functions_classes": [
+        "def reciprocal_rank_fusion"
+      ]
+    },
+    {
+      "id": "run.py",
+      "label": "run.py",
+      "folder": "root",
+      "loc": 11,
+      "in_degree": 0,
+      "out_degree": 2,
+      "pagerank": 0.032406,
+      "imports": [
+        "config/settings.py",
+        "pipeline/orchestrator.py"
+      ],
+      "imported_by": [],
+      "functions_classes": [
+        "def main"
+      ]
+    },
+    {
+      "id": "schemas/document.py",
+      "label": "schemas/document.py",
+      "folder": "schemas",
+      "loc": 20,
+      "in_degree": 8,
+      "out_degree": 0,
+      "pagerank": 0.248926,
+      "imports": [],
+      "imported_by": [
+        "evaluation/metrics.py",
+        "ingestion/chunker.py",
+        "ingestion/cleaner.py",
+        "ingestion/loader.py",
+        "retrieval/reranker.py",
+        "retrieval/retriever.py",
+        "retrieval/scoring.py",
+        "vectorstore/index.py"
+      ],
+      "functions_classes": [
+        "class RawDocument",
+        "class DocumentChunk",
+        "class SearchResult"
+      ]
+    },
+    {
+      "id": "utils/metrics.py",
+      "label": "utils/metrics.py",
+      "folder": "utils",
+      "loc": 16,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.05355,
+      "imports": [],
+      "imported_by": [
+        "embeddings/openai_embedder.py",
+        "evaluation/runner.py"
+      ],
+      "functions_classes": [
+        "def track_latency",
+        "def summarize_scores"
+      ]
+    },
+    {
+      "id": "vectorstore/index.py",
+      "label": "vectorstore/index.py",
+      "folder": "vectorstore",
+      "loc": 9,
+      "in_degree": 2,
+      "out_degree": 1,
+      "pagerank": 0.045453,
+      "imports": [
+        "schemas/document.py"
+      ],
+      "imported_by": [
+        "pipeline/orchestrator.py",
+        "retrieval/retriever.py"
+      ],
+      "functions_classes": [
+        "class VectorIndex"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "embeddings/openai_embedder.py",
+      "target": "config/settings.py"
+    },
+    {
+      "source": "embeddings/openai_embedder.py",
+      "target": "embeddings/provider.py"
+    },
+    {
+      "source": "embeddings/openai_embedder.py",
+      "target": "utils/metrics.py"
+    },
+    {
+      "source": "evaluation/metrics.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "evaluation/runner.py",
+      "target": "evaluation/metrics.py"
+    },
+    {
+      "source": "evaluation/runner.py",
+      "target": "retrieval/retriever.py"
+    },
+    {
+      "source": "evaluation/runner.py",
+      "target": "utils/metrics.py"
+    },
+    {
+      "source": "ingestion/chunker.py",
+      "target": "config/settings.py"
+    },
+    {
+      "source": "ingestion/chunker.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "ingestion/cleaner.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "ingestion/loader.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "config/settings.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "embeddings/openai_embedder.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "evaluation/runner.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "ingestion/chunker.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "ingestion/cleaner.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "ingestion/loader.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "retrieval/retriever.py"
+    },
+    {
+      "source": "pipeline/orchestrator.py",
+      "target": "vectorstore/index.py"
+    },
+    {
+      "source": "retrieval/reranker.py",
+      "target": "retrieval/scoring.py"
+    },
+    {
+      "source": "retrieval/reranker.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "retrieval/retriever.py",
+      "target": "config/settings.py"
+    },
+    {
+      "source": "retrieval/retriever.py",
+      "target": "embeddings/provider.py"
+    },
+    {
+      "source": "retrieval/retriever.py",
+      "target": "retrieval/reranker.py"
+    },
+    {
+      "source": "retrieval/retriever.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "retrieval/retriever.py",
+      "target": "vectorstore/index.py"
+    },
+    {
+      "source": "retrieval/scoring.py",
+      "target": "retrieval/reranker.py"
+    },
+    {
+      "source": "retrieval/scoring.py",
+      "target": "schemas/document.py"
+    },
+    {
+      "source": "run.py",
+      "target": "config/settings.py"
+    },
+    {
+      "source": "run.py",
+      "target": "pipeline/orchestrator.py"
+    },
+    {
+      "source": "vectorstore/index.py",
+      "target": "schemas/document.py"
+    }
+  ],
+  "start_here": [
+    {
+      "rank": 1,
+      "id": "run.py",
+      "label": "run.py",
+      "folder": "root",
+      "role": "Entry Point",
+      "score": 46.294,
+      "reason": "Application entry point that wires into 2 internal module(s): config/settings.py, pipeline/orchestrator.py.",
+      "loc": 11,
+      "in_degree": 0,
+      "out_degree": 2,
+      "functions_classes": [
+        "def main"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "schemas/document.py",
+      "label": "schemas/document.py",
+      "folder": "schemas",
+      "role": "Core Hub",
+      "score": 45.586,
+      "reason": "Central dependency imported by 8 module(s) (PageRank 0.249).",
+      "loc": 20,
+      "in_degree": 8,
+      "out_degree": 0,
+      "functions_classes": [
+        "class RawDocument",
+        "class DocumentChunk",
+        "class SearchResult"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "config/settings.py",
+      "label": "config/settings.py",
+      "folder": "config",
+      "role": "Core Hub",
+      "score": 24.589,
+      "reason": "Central dependency imported by 5 module(s) (PageRank 0.086).",
+      "loc": 9,
+      "in_degree": 5,
+      "out_degree": 0,
+      "functions_classes": [
+        "class PipelineConfig"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "pipeline/orchestrator.py",
+      "label": "pipeline/orchestrator.py",
+      "folder": "pipeline",
+      "role": "Orchestrator",
+      "score": 22.621,
+      "reason": "Coordinates 8 internal module(s) with 1 top-level symbol(s).",
+      "loc": 24,
+      "in_degree": 1,
+      "out_degree": 8,
+      "functions_classes": [
+        "class PipelineOrchestrator"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "retrieval/retriever.py",
+      "label": "retrieval/retriever.py",
+      "folder": "retrieval",
+      "role": "Core Hub",
+      "score": 20.823,
+      "reason": "Central dependency imported by 2 module(s) (PageRank 0.048).",
+      "loc": 18,
+      "in_degree": 2,
+      "out_degree": 5,
+      "functions_classes": [
+        "class HybridRetriever"
+      ]
+    }
+  ],
+  "cycles": [
+    [
+      "retrieval/reranker.py",
+      "retrieval/scoring.py"
+    ]
+  ]
+}

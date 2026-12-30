@@ -1,0 +1,524 @@
+{
+  "repo_name": "vaultsync-cli/vaultsync",
+  "default_branch": "main",
+  "stats": {
+    "total_py_files": 16,
+    "analyzed_files": 16,
+    "internal_dependencies": 28,
+    "core_hub": "core/config.py",
+    "circular_imports_count": 1,
+    "truncated": false,
+    "warnings": []
+  },
+  "nodes": [
+    {
+      "id": "cli.py",
+      "label": "cli.py",
+      "folder": "root",
+      "loc": 15,
+      "in_degree": 0,
+      "out_degree": 4,
+      "pagerank": 0.034584,
+      "imports": [
+        "commands/doctor.py",
+        "commands/status.py",
+        "commands/sync.py",
+        "utils/logger.py"
+      ],
+      "imported_by": [],
+      "functions_classes": [
+        "def main"
+      ]
+    },
+    {
+      "id": "commands/__init__.py",
+      "label": "commands/__init__.py",
+      "folder": "commands",
+      "loc": 0,
+      "in_degree": 0,
+      "out_degree": 0,
+      "pagerank": 0.034584,
+      "imports": [],
+      "imported_by": [],
+      "functions_classes": []
+    },
+    {
+      "id": "commands/doctor.py",
+      "label": "commands/doctor.py",
+      "folder": "commands",
+      "loc": 11,
+      "in_degree": 1,
+      "out_degree": 4,
+      "pagerank": 0.041933,
+      "imports": [
+        "core/config.py",
+        "storage/local.py",
+        "storage/remote.py",
+        "utils/formatter.py"
+      ],
+      "imported_by": [
+        "cli.py"
+      ],
+      "functions_classes": [
+        "def run_doctor"
+      ]
+    },
+    {
+      "id": "commands/status.py",
+      "label": "commands/status.py",
+      "folder": "commands",
+      "loc": 9,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.041933,
+      "imports": [
+        "core/config.py",
+        "core/state.py",
+        "utils/formatter.py"
+      ],
+      "imported_by": [
+        "cli.py"
+      ],
+      "functions_classes": [
+        "def run_status"
+      ]
+    },
+    {
+      "id": "commands/sync.py",
+      "label": "commands/sync.py",
+      "folder": "commands",
+      "loc": 10,
+      "in_degree": 1,
+      "out_degree": 3,
+      "pagerank": 0.041933,
+      "imports": [
+        "core/config.py",
+        "core/engine.py",
+        "utils/logger.py"
+      ],
+      "imported_by": [
+        "cli.py"
+      ],
+      "functions_classes": [
+        "def run_sync"
+      ]
+    },
+    {
+      "id": "core/config.py",
+      "label": "core/config.py",
+      "folder": "core",
+      "loc": 15,
+      "in_degree": 4,
+      "out_degree": 1,
+      "pagerank": 0.076477,
+      "imports": [
+        "core/exceptions.py"
+      ],
+      "imported_by": [
+        "commands/doctor.py",
+        "commands/status.py",
+        "commands/sync.py",
+        "core/engine.py"
+      ],
+      "functions_classes": [
+        "class AppConfig",
+        "def load_config"
+      ]
+    },
+    {
+      "id": "core/diff.py",
+      "label": "core/diff.py",
+      "folder": "core",
+      "loc": 7,
+      "in_degree": 1,
+      "out_degree": 2,
+      "pagerank": 0.043804,
+      "imports": [
+        "core/engine.py",
+        "core/state.py"
+      ],
+      "imported_by": [
+        "core/engine.py"
+      ],
+      "functions_classes": [
+        "def compute_diff"
+      ]
+    },
+    {
+      "id": "core/engine.py",
+      "label": "core/engine.py",
+      "folder": "core",
+      "loc": 24,
+      "in_degree": 2,
+      "out_degree": 6,
+      "pagerank": 0.065082,
+      "imports": [
+        "core/config.py",
+        "core/diff.py",
+        "core/state.py",
+        "storage/local.py",
+        "storage/remote.py",
+        "utils/checksum.py"
+      ],
+      "imported_by": [
+        "commands/sync.py",
+        "core/diff.py"
+      ],
+      "functions_classes": [
+        "class SyncPlan",
+        "class SyncEngine"
+      ]
+    },
+    {
+      "id": "core/exceptions.py",
+      "label": "core/exceptions.py",
+      "folder": "core",
+      "loc": 9,
+      "in_degree": 3,
+      "out_degree": 0,
+      "pagerank": 0.18515,
+      "imports": [],
+      "imported_by": [
+        "core/config.py",
+        "core/state.py",
+        "storage/remote.py"
+      ],
+      "functions_classes": [
+        "class VaultSyncError",
+        "class ConfigError",
+        "class SyncConflictError"
+      ]
+    },
+    {
+      "id": "core/state.py",
+      "label": "core/state.py",
+      "folder": "core",
+      "loc": 13,
+      "in_degree": 3,
+      "out_degree": 1,
+      "pagerank": 0.074302,
+      "imports": [
+        "core/exceptions.py"
+      ],
+      "imported_by": [
+        "commands/status.py",
+        "core/diff.py",
+        "core/engine.py"
+      ],
+      "functions_classes": [
+        "class StateStore"
+      ]
+    },
+    {
+      "id": "storage/base.py",
+      "label": "storage/base.py",
+      "folder": "storage",
+      "loc": 4,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.079392,
+      "imports": [],
+      "imported_by": [
+        "storage/local.py",
+        "storage/remote.py"
+      ],
+      "functions_classes": [
+        "class StorageBackend"
+      ]
+    },
+    {
+      "id": "storage/local.py",
+      "label": "storage/local.py",
+      "folder": "storage",
+      "loc": 11,
+      "in_degree": 2,
+      "out_degree": 2,
+      "pagerank": 0.052715,
+      "imports": [
+        "storage/base.py",
+        "utils/checksum.py"
+      ],
+      "imported_by": [
+        "commands/doctor.py",
+        "core/engine.py"
+      ],
+      "functions_classes": [
+        "class LocalBackend"
+      ]
+    },
+    {
+      "id": "storage/remote.py",
+      "label": "storage/remote.py",
+      "folder": "storage",
+      "loc": 12,
+      "in_degree": 2,
+      "out_degree": 2,
+      "pagerank": 0.052715,
+      "imports": [
+        "core/exceptions.py",
+        "storage/base.py"
+      ],
+      "imported_by": [
+        "commands/doctor.py",
+        "core/engine.py"
+      ],
+      "functions_classes": [
+        "class RemoteBackend"
+      ]
+    },
+    {
+      "id": "utils/checksum.py",
+      "label": "utils/checksum.py",
+      "folder": "utils",
+      "loc": 5,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.066208,
+      "imports": [],
+      "imported_by": [
+        "core/engine.py",
+        "storage/local.py"
+      ],
+      "functions_classes": [
+        "def sha256_file"
+      ]
+    },
+    {
+      "id": "utils/formatter.py",
+      "label": "utils/formatter.py",
+      "folder": "utils",
+      "loc": 6,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.055376,
+      "imports": [],
+      "imported_by": [
+        "commands/doctor.py",
+        "commands/status.py"
+      ],
+      "functions_classes": [
+        "def render_table",
+        "def render_status_badge"
+      ]
+    },
+    {
+      "id": "utils/logger.py",
+      "label": "utils/logger.py",
+      "folder": "utils",
+      "loc": 8,
+      "in_degree": 2,
+      "out_degree": 0,
+      "pagerank": 0.053814,
+      "imports": [],
+      "imported_by": [
+        "cli.py",
+        "commands/sync.py"
+      ],
+      "functions_classes": [
+        "def configure_logger",
+        "def get_logger"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "cli.py",
+      "target": "commands/doctor.py"
+    },
+    {
+      "source": "cli.py",
+      "target": "commands/status.py"
+    },
+    {
+      "source": "cli.py",
+      "target": "commands/sync.py"
+    },
+    {
+      "source": "cli.py",
+      "target": "utils/logger.py"
+    },
+    {
+      "source": "commands/doctor.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "commands/doctor.py",
+      "target": "storage/local.py"
+    },
+    {
+      "source": "commands/doctor.py",
+      "target": "storage/remote.py"
+    },
+    {
+      "source": "commands/doctor.py",
+      "target": "utils/formatter.py"
+    },
+    {
+      "source": "commands/status.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "commands/status.py",
+      "target": "core/state.py"
+    },
+    {
+      "source": "commands/status.py",
+      "target": "utils/formatter.py"
+    },
+    {
+      "source": "commands/sync.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "commands/sync.py",
+      "target": "core/engine.py"
+    },
+    {
+      "source": "commands/sync.py",
+      "target": "utils/logger.py"
+    },
+    {
+      "source": "core/config.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "core/diff.py",
+      "target": "core/engine.py"
+    },
+    {
+      "source": "core/diff.py",
+      "target": "core/state.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "core/config.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "core/diff.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "core/state.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "storage/local.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "storage/remote.py"
+    },
+    {
+      "source": "core/engine.py",
+      "target": "utils/checksum.py"
+    },
+    {
+      "source": "core/state.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "storage/local.py",
+      "target": "storage/base.py"
+    },
+    {
+      "source": "storage/local.py",
+      "target": "utils/checksum.py"
+    },
+    {
+      "source": "storage/remote.py",
+      "target": "core/exceptions.py"
+    },
+    {
+      "source": "storage/remote.py",
+      "target": "storage/base.py"
+    }
+  ],
+  "start_here": [
+    {
+      "rank": 1,
+      "id": "cli.py",
+      "label": "cli.py",
+      "folder": "root",
+      "role": "Entry Point",
+      "score": 50.025,
+      "reason": "Application entry point that wires into 4 internal module(s): commands/doctor.py, commands/status.py, commands/sync.py (+1 more).",
+      "loc": 15,
+      "in_degree": 0,
+      "out_degree": 4,
+      "functions_classes": [
+        "def main"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "core/exceptions.py",
+      "label": "core/exceptions.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 24.259,
+      "reason": "Central dependency imported by 3 module(s) (PageRank 0.185).",
+      "loc": 9,
+      "in_degree": 3,
+      "out_degree": 0,
+      "functions_classes": [
+        "class VaultSyncError",
+        "class ConfigError",
+        "class SyncConflictError"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "core/engine.py",
+      "label": "core/engine.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 24.005,
+      "reason": "Central dependency imported by 2 module(s) (PageRank 0.065).",
+      "loc": 24,
+      "in_degree": 2,
+      "out_degree": 6,
+      "functions_classes": [
+        "class SyncPlan",
+        "class SyncEngine"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "core/config.py",
+      "label": "core/config.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 22.689,
+      "reason": "Central dependency imported by 4 module(s) (PageRank 0.076).",
+      "loc": 15,
+      "in_degree": 4,
+      "out_degree": 1,
+      "functions_classes": [
+        "class AppConfig",
+        "def load_config"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "core/state.py",
+      "label": "core/state.py",
+      "folder": "core",
+      "role": "Core Hub",
+      "score": 18.708,
+      "reason": "Central dependency imported by 3 module(s) (PageRank 0.074).",
+      "loc": 13,
+      "in_degree": 3,
+      "out_degree": 1,
+      "functions_classes": [
+        "class StateStore"
+      ]
+    }
+  ],
+  "cycles": [
+    [
+      "core/diff.py",
+      "core/engine.py"
+    ]
+  ]
+}
